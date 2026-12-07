@@ -112,7 +112,12 @@ export default function HomePage() {
                 {/* Fond flou de l'affiche, puis l'affiche entière par-dessus */}
                 <div className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-60" style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true"></div>
                 <div className="absolute inset-0 bg-black/40" aria-hidden="true"></div>
-                <img src={s.image} alt={s.title} className="absolute inset-0 w-full h-full object-contain pt-20 pb-28 md:pt-24 md:pb-32 px-4" />
+                {/* Mobile : affiche entière ; ordinateur : elle remplit le slider comme les autres photos */}
+                <Link href={s.link} aria-label={`${s.title} : ${s.btnText}`} tabIndex={index === currentSlide ? 0 : -1} className="absolute inset-0">
+                  <img src={s.image} alt={s.title} className="w-full h-full object-contain md:object-cover pt-20 pb-24 md:p-0" />
+                </Link>
+                {/* Assombrit légèrement le haut pour la lisibilité du menu */}
+                <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" aria-hidden="true"></div>
               </>
             ) : (
               <>
@@ -126,16 +131,7 @@ export default function HomePage() {
           </div>
         ))}
 
-        {slide.poster ? (
-          <div className="absolute bottom-24 md:bottom-8 left-0 right-0 z-30 flex justify-center pointer-events-none">
-            <Link
-              href={slide.link}
-              className="pointer-events-auto inline-block bg-gold text-black px-8 py-4 font-black uppercase tracking-widest text-[10px] md:text-xs hover:bg-white transition-colors"
-            >
-              {slide.btnText}
-            </Link>
-          </div>
-        ) : (
+        {slide.poster ? null : (
         <div className="relative z-20 max-w-5xl mx-auto px-6 pt-20">
           <AnimatePresence mode="wait">
             <motion.div
