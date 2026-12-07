@@ -117,8 +117,8 @@ export default function HomePage() {
                     className="w-full h-full object-cover"
                   />
                 </Link>
-                {/* Même filtre violet que les autres diapositives */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30 pointer-events-none" aria-hidden="true"></div>
+                {/* Filtre violet du site, allégé pour garder les infos de l'affiche lisibles */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/40 pointer-events-none" aria-hidden="true"></div>
               </>
             ) : (
               <>
