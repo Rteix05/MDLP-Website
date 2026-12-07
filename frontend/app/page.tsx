@@ -112,12 +112,10 @@ export default function HomePage() {
                 {/* Fond flou de l'affiche, puis l'affiche entière par-dessus */}
                 <div className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-60" style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true"></div>
                 <div className="absolute inset-0 bg-black/40" aria-hidden="true"></div>
-                {/* Mobile : affiche entière ; ordinateur : elle remplit le slider comme les autres photos */}
-                <Link href={s.link} aria-label={`${s.title} : ${s.btnText}`} tabIndex={index === currentSlide ? 0 : -1} className="absolute inset-0">
-                  <img src={s.image} alt={s.title} className="w-full h-full object-contain md:object-cover pt-20 pb-24 md:p-0" />
+                {/* Affiche entière, la plus grande possible entre le menu et les contrôles du carrousel */}
+                <Link href={s.link} aria-label={`${s.title} : ${s.btnText}`} tabIndex={index === currentSlide ? 0 : -1} className="absolute inset-0 pt-24 pb-20 md:pt-28 px-2 md:px-6">
+                  <img src={s.image} alt={s.title} className="w-full h-full object-contain" />
                 </Link>
-                {/* Assombrit légèrement le haut pour la lisibilité du menu */}
-                <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" aria-hidden="true"></div>
               </>
             ) : (
               <>
