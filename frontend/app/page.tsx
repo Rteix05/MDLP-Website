@@ -114,7 +114,7 @@ export default function HomePage() {
                   <img
                     src={s.image}
                     alt={s.title}
-                    className={`w-full h-full object-cover transition-transform duration-[10000ms] ease-linear ${index === currentSlide ? 'scale-105' : 'scale-100'}`}
+                    className="w-full h-full object-cover"
                   />
                 </Link>
                 {/* Assombrit le haut pour la lisibilité du menu */}
