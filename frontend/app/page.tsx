@@ -8,7 +8,19 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 // --- SLIDER D'ACCUEIL ---
-const slides = [
+// `poster` : affiche d'événement contenant déjà son texte, montrée en entier sans titre superposé
+type Slide = { id: number; image: string; subtitle: string; title: string; link: string; btnText: string; poster?: boolean };
+
+const slides: Slide[] = [
+  {
+    id: 0,
+    image: '/photos/montagne-decembre-2026.webp',
+    subtitle: 'DU 2 AU 31 DÉCEMBRE · 18H-19H & 22H-23H',
+    title: 'Montagne de décembre 2026 : 30 jours de jeûne et prières, thème Eben Ezer',
+    link: '/live',
+    btnText: 'Suivre en direct',
+    poster: true,
+  },
   {
     id: 1,
     image: '/photos/slider-louange.webp',
@@ -95,14 +107,35 @@ export default function HomePage() {
             key={s.id}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
           >
-            <div
-              className={`absolute inset-0 bg-cover bg-center transition-transform duration-[10000ms] ease-linear ${index === currentSlide ? 'scale-105' : 'scale-100'}`}
-              style={{ backgroundImage: `url('${s.image}')` }}
-            ></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30"></div>
+            {s.poster ? (
+              <>
+                {/* Fond flou de l'affiche, puis l'affiche entière par-dessus */}
+                <div className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-60" style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true"></div>
+                <div className="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+                <img src={s.image} alt={s.title} className="absolute inset-0 w-full h-full object-contain pt-20 pb-28 md:pt-24 md:pb-32 px-4" />
+              </>
+            ) : (
+              <>
+                <div
+                  className={`absolute inset-0 bg-cover bg-center transition-transform duration-[10000ms] ease-linear ${index === currentSlide ? 'scale-105' : 'scale-100'}`}
+                  style={{ backgroundImage: `url('${s.image}')` }}
+                ></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30"></div>
+              </>
+            )}
           </div>
         ))}
 
+        {slide.poster ? (
+          <div className="absolute bottom-24 md:bottom-8 left-0 right-0 z-30 flex justify-center pointer-events-none">
+            <Link
+              href={slide.link}
+              className="pointer-events-auto inline-block bg-gold text-black px-8 py-4 font-black uppercase tracking-widest text-[10px] md:text-xs hover:bg-white transition-colors"
+            >
+              {slide.btnText}
+            </Link>
+          </div>
+        ) : (
         <div className="relative z-20 max-w-5xl mx-auto px-6 pt-20">
           <AnimatePresence mode="wait">
             <motion.div
@@ -128,6 +161,7 @@ export default function HomePage() {
             </motion.div>
           </AnimatePresence>
         </div>
+        )}
 
         {/* Contrôles du carrousel */}
         <div className="absolute bottom-10 left-0 right-0 z-30 flex justify-between items-center px-6 md:px-12">
