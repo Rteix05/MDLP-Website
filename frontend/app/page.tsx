@@ -109,13 +109,16 @@ export default function HomePage() {
           >
             {s.poster ? (
               <>
-                {/* Fond flou de l'affiche, puis l'affiche entière par-dessus */}
-                <div className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-60" style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true"></div>
-                <div className="absolute inset-0 bg-black/40" aria-hidden="true"></div>
-                {/* Affiche entière, la plus grande possible entre le menu et les contrôles du carrousel */}
-                <Link href={s.link} aria-label={`${s.title} : ${s.btnText}`} tabIndex={index === currentSlide ? 0 : -1} className="absolute inset-0 pt-24 pb-20 md:pt-28 px-2 md:px-6">
-                  <img src={s.image} alt={s.title} className="w-full h-full object-contain" />
+                {/* Remplit tout le slider comme les autres photos (sans titre superposé : l'affiche a déjà son texte) */}
+                <Link href={s.link} aria-label={`${s.title} : ${s.btnText}`} tabIndex={index === currentSlide ? 0 : -1} className="absolute inset-0 overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className={`w-full h-full object-cover transition-transform duration-[10000ms] ease-linear ${index === currentSlide ? 'scale-105' : 'scale-100'}`}
+                  />
                 </Link>
+                {/* Assombrit le haut pour la lisibilité du menu */}
+                <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 to-transparent pointer-events-none" aria-hidden="true"></div>
               </>
             ) : (
               <>
